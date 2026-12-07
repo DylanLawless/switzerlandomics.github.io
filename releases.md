@@ -7,6 +7,23 @@ intro_image_absolute: true
 intro_image_hide_on_mobile: false
 ---
 
+* **Gene structure browser**: Interactive web application and API for automated plotting.\
+[Application](https://switzerlandomics.ch/pages/gene-structure/) | Version: 1.0.0 | 2026-10-29
+
+* **ACMG Validator CLI**: Open-source toolkit for validating and exchanging structured ACMG/AMP variant evidence at scale.\
+[Repository](https://github.com/DylanLawless/acmg-validator) | 
+[DOI](https://doi.org/10.5281/zenodo.24584209) | Version: 0.1.9 | 2026-11-24
+
+* **ACMG Validator browser**: Interactive web application for structured ACMG/AMP variant evidence review.\
+[Application](https://switzerlandomics.ch/technologies/acmg-validator/)\
+Version: 1.1.0 | 2026-10-29\
+Version: 1.0.0 | 2026-06-07
+
+* **Pedigree browser**: Interactive web application for building standardised clinical pedigree charts.\
+[Application](https://switzerlandomics.ch/technologies/pedigree/)\
+Version: 1.0.9 | 2026-07-15\
+Version: 0.0.1 | 2026-05-12
+
 * **VCFheader browser**: Drag and drop web browser version of VCFheader.\
 [Application](https://switzerlandomics.ch/technologies/vcfheader/browser) | Version: 0.1.0 | 2026-05-11
 
