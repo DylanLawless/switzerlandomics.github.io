@@ -157,35 +157,28 @@
                 <h1 class="title">Why evidence availability needs a standard</h1>
                 <div class="content"><p>2025-12-15</p>
 
-<p>Modern data systems are good at producing answers. They are much worse at stating what evidence was actually available when those answers were produced.</p>
-
-<p>The <a href="https://www.swissgenomicsassociation.ch/assets/release/sga_qem/latest/sga_qem_1.0/">Qualifying Evidence Matrix (QEM)</a> standard exists to solve this specific problem. It is not an interpretative or decision making framework. It is a normalisation standard for evidence availability.</p>
+<p>Modern data systems are good at producing answers. They are much worse at stating what evidence was actually available when those answers were produced. 
+The <a href="https://www.swissgenomicsassociation.ch/assets/release/sga_qem/latest/sga_qem_1.0/">Qualifying Evidence Matrix (QEM)</a> standard exists to solve this specific problem. It is not an interpretative or decision making framework. It is a normalisation standard for evidence availability.</p>
 
 <p>In computer science terms, QEM plays a role similar to an <a href="https://en.wikipedia.org/wiki/Intermediate_representation"><em>intermediate representation (IR)</em></a>, a stable <strong>data structure</strong> that sits between raw rule evaluation and downstream interpretation. Its purpose is simple: to record, in a fixed and interoperable way, whether verifiable evidence was present.</p>
 
 <h2 id="a-simple-example">A simple example</h2>
 
-<p>A student has no recorded result for an exam.</p>
+<p>A student has no recorded result for an exam.
+One teacher assumes the student failed. Another assumes the student was absent. A third assumes the grade was lost.
+Now consider a fourth possibility. The student attended a private school in another country. The school has an excellent reputation, but it does not use a pass or fail grading system at all.</p>
 
-<p>One teacher assumes the student failed. Another assumes the student was absent. A third assumes the grade was lost.</p>
-
-<p>Now consider a fourth possibility. The student attended a private school in another country. The school has an excellent reputation, but it does not use a pass or fail grading system at all.</p>
-
-<p>If the register records only pass or fail, all four situations collapse into the same outcome. The difference between failure, non assessment, missing data, and incompatible grading disappears. Any later judgement becomes unreliable.</p>
-
-<p>A proper exam register first records whether the exam was actually taken. Only then does a grade, in whatever system applies, have meaning.</p>
-
-<p>Evidence systems face the same issue.</p>
+<p>If the register records only pass or fail, all four situations collapse into the same outcome. The difference between failure, non assessment, missing data, and incompatible grading disappears. Any later judgement becomes unreliable.
+A proper exam register first records whether the exam was actually taken. Only then does a grade, in whatever system applies, have meaning.
+Evidence systems face the same issue.</p>
 
 <h2 id="evaluation-before-interpretation">Evaluation before interpretation</h2>
 
-<p>Many evidence rules cannot always be evaluated. Data may be missing or unavailable at the time of analysis.</p>
+<p>Many evidence rules cannot always be evaluated. Data may be missing or unavailable at the time of analysis.
+QEM enforces a strict order. Each rule must first emit a raw outcome that distinguishes evaluated states, TRUE, FALSE, or NA. This follows the logic of <a href="https://en.wikipedia.org/wiki/Three-valued_logic"><em>three-valued logic</em></a>, where NA represents not evaluable rather than true or false.</p>
 
-<p>QEM enforces a strict order. Each rule must first emit a raw outcome that distinguishes evaluated states, TRUE, FALSE, or NA. This follows the logic of <a href="https://en.wikipedia.org/wiki/Three-valued_logic"><em>three-valued logic</em></a>, where NA represents not evaluable rather than true or false.</p>
-
-<p>Only in a second step is this outcome mapped into a <strong>binary</strong> record of evidence availability, using standard <a href="https://en.wikipedia.org/wiki/Binary_number"><em>binary</em></a> or <a href="https://en.wikipedia.org/wiki/Boolean_data_type"><em>boolean</em></a> representations.</p>
-
-<p>Skipping this step and writing a binary result directly loses essential information. QEM explicitly disallows this.</p>
+<p>Only in a second step is this outcome mapped into a <strong>binary</strong> record of evidence availability, using standard <a href="https://en.wikipedia.org/wiki/Binary_number"><em>binary</em></a> or <a href="https://en.wikipedia.org/wiki/Boolean_data_type"><em>boolean</em></a> representations.
+Skipping this step and writing a binary result directly loses essential information. QEM explicitly disallows this.</p>
 
 <h2 id="why-separation-matters">Why separation matters</h2>
 
@@ -193,9 +186,8 @@
 
 <p>QEM removes this ambiguity by separating rule outcomes from evidence availability. This mirrors a well established principle in <a href="https://en.wikipedia.org/wiki/Formal_system"><em>formal systems</em></a>, where <a href="https://en.wikipedia.org/wiki/Syntax"><em>syntax</em></a> is handled before <a href="https://en.wikipedia.org/wiki/Semantics"><em>semantics</em></a>, so meaning is constructed on stable ground.</p>
 
-<p>QEM does not assess correctness, causality, or confidence. It performs <em>normalisation</em> only, using a fixed mapping from rule outcomes to availability, consistent with established <a href="https://en.wikipedia.org/wiki/Database_normalization"><em>data normalisation</em></a> principles.</p>
-
-<p>Interpretation is deferred by design.</p>
+<p>QEM does not assess correctness, causality, or confidence. It performs <em>normalisation</em> only, using a fixed mapping from rule outcomes to availability, consistent with established <a href="https://en.wikipedia.org/wiki/Database_normalization"><em>data normalisation</em></a> principles.
+Interpretation is deferred by design.</p>
 
 <h2 id="no-single-existing-standard-fully-addresses-this-problem">No single existing standard fully addresses this problem.</h2>
 
@@ -213,13 +205,11 @@
 
 <h2 id="the-consequence-for-trustworthy-systems">The consequence for trustworthy systems</h2>
 
-<p>Many failures in <a href="https://en.wikipedia.org/wiki/Artificial_intelligence"><em>artificial intelligence (AI)</em></a> and data-driven decision making do not stem from incorrect models. They stem from uncertainty about what information the system actually had access to.</p>
+<p>Many failures in <a href="https://en.wikipedia.org/wiki/Artificial_intelligence"><em>artificial intelligence (AI)</em></a> and data-driven decision making do not stem from incorrect models. They stem from uncertainty about what information the system actually had access to.
+Without an explicit record of evidence availability, absence is silently treated as evidence. Gaps are misread as conclusions.</p>
 
-<p>Without an explicit record of evidence availability, absence is silently treated as evidence. Gaps are misread as conclusions.</p>
-
-<p>QEM provides a minimal but essential layer. It ensures that any downstream interpretation rests on a clear, auditable account of whether the required evidence was present.</p>
-
-<p>It does not make systems trustworthy by itself. It makes trust claims structurally complete.</p>
+<p>QEM provides a minimal but essential layer. It ensures that any downstream interpretation rests on a clear, auditable account of whether the required evidence was present.
+It does not make systems trustworthy by itself. It makes trust claims structurally complete.</p>
 
 </div>
             </div>

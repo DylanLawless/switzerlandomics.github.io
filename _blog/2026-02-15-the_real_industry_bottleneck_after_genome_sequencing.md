@@ -53,7 +53,6 @@ Roche Diagnostics, led by CEO Matt Sause, has publicly committed to large-scale 
 The consequence is straightforward. Once multiple platforms deliver comparable throughput and accuracy, sequencing price and speed stop being durable competitive advantages. Hardware margins compress and sequencing itself ceases to be the primary bottleneck.
 
 The same pattern appears in the shifting balance between short-read and long-read sequencing. Long-read technologies were widely expected to replace short-read platforms, prompting Illumina’s attempted acquisition of PacBio in 2018. Instead, short-read sequencing has remained dominant for clinical whole-genome workflows, while vendors now compete on accuracy and throughput rather than read length alone. Illumina’s recent acquisition of PacBio’s short-read Onso technology illustrates this pivot toward higher-accuracy short-read platforms, with newer approaches such as Roche’s SBX also targeting Q40-class performance. Yet regardless of chemistry or read architecture, these platforms still converge into the same downstream alignment and variant-calling workflows, reinforcing that competitive differentiation is moving away from sequencing mechanics toward workflow and interpretation infrastructure.
-
 Competition therefore shifts from instruments to workflows.
 
 A key signal comes from Roche’s own history. Mass spectrometry was once a specialist research technology, but platforms such as Roche’s cobas i601 transformed it into an integrated clinical laboratory workflow. Instead of supplying standalone instruments, Roche delivered automated sample-to-answer systems embedded directly into hospital laboratories, where laboratories no longer assemble separate extraction, preparation and analysis tools but operate a single integrated system.
@@ -71,24 +70,18 @@ Yet even with sequencing costs collapsing and workflows integrating, a critical 
 This explains current strategic manoeuvring across the sector. Leadership transitions and board changes are not incidental. Illumina’s CEO Jacob Thaysen, previously at Agilent where workflow integration was central, is expected to prioritise end-to-end solutions. Qiagen’s CEO transition following Thierry Bernard’s planned departure, alongside the addition of former Thermo Fisher COO Mark Stevenson to its supervisory board, signals a company at a structural decision point. These shifts reflect competition to control workflow layers surrounding sequencing.
 
 The infrastructure transition can therefore be summarised in phases. Sequencing solved data generation. Platforms now compete on workflow integration. Clinical adoption demands automated, regulated pipelines. Value then shifts to interpretation and decision infrastructure.
-
 The industry is entering the final two phases.
 
 For companies building genomic infrastructure, the implication is direct. The long-term opportunity is not sequencing faster or cheaper. It is turning sequencing output into reliable, standardised and scalable decisions.
 
 Infrastructure that survives platform transitions is not tied to any single instrument vendor. It operates downstream, accepts data from all platforms and produces outputs clinicians and researchers depend upon regardless of sequencing source.
 
-
 Recent SBX duplex performance results show that platform innovation still feeds into the same downstream workflows. Roche reports SNV and indel F1 scores of about 99.5 to 99.8 percent across HG001 to HG007 using modified GATK and Google DeepVariant. Reported throughput includes about 5.3 billion duplex reads and enough coverage for seven genomes in one hour, with average duplex quality of Q39.
 Although sequencing chemistry and signal generation differ across platforms, the pipelines still produce the same standard outputs: aligned reads in BAM or CRAM, and variants in VCF or gVCF. Interpretation and evidence integration remain the limiting step after these stages.
 
 For most clinical genomics workflows, still dominated by short-read sequencing, this backbone remains stable across Illumina SBS, Roche SBX and other platforms: FASTQ or equivalent read export, alignment to BAM or CRAM, then variant calling to VCF or gVCF. New developments mostly extend this ecosystem rather than replace it, including binary VCF representations, richer structural variant and copy-number annotations, expanded quality and provenance metrics, and clinical reporting layers used in hospital systems. Even future shifts toward graph or pangenome references are expected to collapse back to BAM, CRAM and VCF-like outputs for interoperability. As a result, competition among sequencing platforms improves signal, speed and scale, but downstream infrastructure continues to operate on shared formats where interpretation, not file structure, defines long-term differentiation.
-
 This is the layer now becoming decisive.
 
 For Switzerland Omics, the direction is clear. Platform-neutral infrastructure that consumes sequencing outputs, integrates evidence and produces decision-ready interpretations aligns with where long-term value is moving. As sequencing commoditises and workflows integrate, the bottleneck shifts to interpretation and decision support.
-
-The strategic question is no longer who sells sequencing machines.
-
-It is who builds the infrastructure that turns genomes into decisions.
-
+The strategic question is more about who builds the infrastructure that turns genomes into decisions.
+It is less about who sells sequencing machines.
