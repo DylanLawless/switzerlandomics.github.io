@@ -54,12 +54,12 @@ Suppose several patients have the same phenotype, but each carries a different r
 
 <img src="/images/variant_analysis/vsat_case_control.png" alt="Rare variants in cases and controls" style="width: 100%;">
 
-***Figure 1. Rare-variant association is not simply a matter of counting variants in cases and controls.** Different variants can contribute to the same biological process without recurring in the same individuals.*
+_**Figure 1. Rare-variant association is not simply a matter of counting variants in cases and controls.** Different variants can contribute to the same biological process without recurring in the same individuals._
 
 
 <img src="/images/variant_analysis/vsat_annotation.png" alt="Variant annotation and weighting" style="width: 100%;">
 
-***Figure 2. Each variant enters the analysis with its own biological and statistical properties.** Frequency, functional annotation, predicted consequence, effect direction and technical reliability can all affect how much evidence a variant should contribute.*
+_**Figure 2. Each variant enters the analysis with its own biological and statistical properties.** Frequency, functional annotation, predicted consequence, effect direction and technical reliability can all affect how much evidence a variant should contribute._
 
 That move recovers information, but it changes the statistical problem. Variants within a set are not interchangeable. They can differ in allele frequency, dosage, effect magnitude and direction. Some may be causal, some protective and many neutral.
 Some of these properties can be measured or estimated, while others remain unknown. Population structure, relatedness and technical artefacts can also create apparent association if they are not handled correctly. The statistical problem is therefore to combine heterogeneous observations without assuming that they all behave in the same way.
@@ -159,7 +159,6 @@ Weights need their own interpretation. A common SKAT choice uses a beta-density 
 ## SKAT-O makes the assumption adaptive
 
 Burden tests and SKAT are strongest under different genetic architectures. In practice, the architecture is usually the thing we do not know.
-
 SKAT-O addresses this by considering a family of statistics between the two extremes,
 
 $$
@@ -187,16 +186,17 @@ Small samples introduce another distinction. Choosing a statistic that matches t
 
 ## What we were testing
 
-This was the practical setting that led me into the literature. In one exploratory severe viral respiratory infection dataset we had roughly one hundred cases and one hundred controls, with exome data filtered towards rare, plausibly functional variants. The biological hypothesis was that children with similar severe phenotypes might carry different molecular defects that converge on a gene or pathway.
+This was the practical setting that led me into the literature. In one dataset we several hundred cases and controls, with exome data filtered towards rare, plausibly functional variants. The biological hypothesis was that humans with similar severe phenotypes might carry different molecular defects that converge on a gene or pathway.
 
-We compared simple contingency tests, regression, CMC-style collapsing and SKAT-family methods under different arrangements of rare variants. The useful part was not finding one configuration that produced a small $$p$$-value. It was changing the configuration: variants shared by several cases, variants private to individuals, overlap between cases and controls, multiple variants in the same person and different numbers of variants entering a set.
+We compared simple contingency tests, regression, CMC-style collapsing and SKAT-family methods under different arrangements of rare variants. 
+It would be a mistake to try to find just one configuration that produced a small $$p$$-value. 
+Instead the problem requires multiple configurations: variants shared by several cases, variants private to individuals, overlap between cases and controls, multiple variants in the same person and different numbers of variants entering a set.
 
-An early simulation mistake was particularly instructive. Filling genotype columns in a convenient order unintentionally created shared variants when the question I meant to study involved private variants. Rebuilding the genotype matrix changed the statistical problem even when the total number of variant observations looked similar. Total burden alone is therefore not a complete description of the signal. The geometry of who carries which variant matters.
+An early simulation mistake was particularly instructive. **Figure 1** showed an example dataset. The same type of data can be simulated in different ways to learn more about what the methods can and cannot achieve. Filling genotype columns in a convenient order unintentionally created shared variants when the question I meant to study involved private variants (i.e. mimicking a common variant versus unique variants). Rebuilding the genotype matrix changed the statistical problem even when the total number of variant observations looked similar. Total burden alone is therefore not a complete description of the signal. The geometry of who carries which variant matters.
 
 After working through these alternatives, SKAT-O was the most defensible default for the architecture we expected. That is a narrower statement than saying it is universally the best test. If nearly all causal effects point in one direction, a burden test can be more powerful. If effects are highly heterogeneous, SKAT can be more powerful. SKAT-O is useful when that architecture is uncertain, because it pays a modest price for adapting between those regimes rather than fixing the answer in advance.
 
 A significant set test establishes aggregate association under the specified set definition and model. It does not prove that every included variant is causal, or that the set itself is the biological mechanism.
-
 The same logic becomes more demanding at pathway level. Aggregating genes can recover physiological convergence that is invisible at the variant level, which is precisely the problem addressed by later network-based work in genetically heterogeneous infectious disease (Zhang et al., 2021). But larger sets also admit more neutral variation. The definition of the set is therefore part of the statistical model, not merely a preprocessing choice.
 
 ## The map is a map of assumptions
@@ -207,7 +207,8 @@ The older nodes are there because modern rare-variant methods inherit ideas from
 Each method is therefore a statement about where signal is expected to live.
 A carrier-count Fisher test asks whether signal is visible in the proportion of people carrying any qualifying variant. A burden test asks whether variant scores align along one weighted direction. SKAT asks whether there is excess weighted score energy across several directions. SKAT-O asks which point between those models is best supported, while correcting for the fact that it searched.
 
-For rare human disease, that distinction matters because shared phenotype does not require a shared nucleotide. The common object may be a gene, a protein complex, a pathway or a physiological process. Aggregation gives us a way to test that common object. The price is heterogeneity, and much of the history of rare-variant association testing is the history of learning how to model that heterogeneity without throwing away the signal.
+The map includes methods like SAGE and REGENIE which have argueably produced the most popular results using GWAS. However, for rare human disease, the effects are harder to detect but can have larger impact and a potent phenotype.
+At the same time, a shared phenotype does not require a shared nucleotide. The common object may be a gene, a protein complex, a pathway or a physiological process. Aggregation gives us a way to test that common object. The price is heterogeneity, and much of the history of rare-variant association testing is the history of learning how to model that heterogeneity without throwing away the signal.
 
 ## References
 
