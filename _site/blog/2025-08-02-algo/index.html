@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Quantifying variant classifications with probabilistic reasoning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" sizes="32x32"   href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon"      sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="manifest" href="/images/site.webmanifest">
+  <!-- Google Fonts CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Self host font -->
+  <!-- <link rel="preload" href="/assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin> -->
+  <link href="/assets/css/style.css" rel="stylesheet">
+  <link href="/assets/css/custom.css" rel="stylesheet">
+  
+  
+  <meta property="og:title" content="Quantifying variant classifications with probabilistic reasoning"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content=""/>
+  
+  
+  <meta name="twitter:card" content="summary"/>
+  
+  
+
+</head>
+
+<body class='page page-basic'>
+  <div id="main-menu-mobile" class="main-menu-mobile">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/technologies/">Technologies</a>
+    </li>
+    
+    <li class="">
+      <a href="/publications/">Publication</a>
+    </li>
+    
+    <li class="">
+      <a href="/releases/">Releases</a>
+    </li>
+    
+    <li class="">
+      <a href="/partnerships/">Partners</a>
+    </li>
+    
+    <li class="">
+      <a href="/about/">About</a>
+    </li>
+    
+    <li class="">
+      <a href="/team/">Team</a>
+    </li>
+    
+    <li class="">
+      <a href="/blog/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="/contact/">Contact</a>
+    </li>
+    
+  </ul>
+</div>
+
+  <div id="wrapper" class="wrapper">
+    <!-- <a href=""> -->
+
+<div class='header'>
+  <div class="container">
+    <div class="logo">
+      <a href="/">
+        <span><img width="50px" height="50px" alt="SwitzerlandOmics" src="/images/logo/logo_v2.svg" /></span>
+        <span class="logo-text">Switzerland Omics</span>
+      </a>
+    </div>
+    <div class="logo-mobile">
+      <a href="/">
+        <span><img width="39px" height="39px" alt="SwitzerlandOmics" src="/images/logo/logo_v2.svg" /></span>
+        <span class="logo-text">Switzerland Omics</span>
+      </a>
+    </div>
+    <div id="main-menu" class="main-menu">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/technologies/">Technologies</a>
+    </li>
+    
+    <li class="">
+      <a href="/publications/">Publication</a>
+    </li>
+    
+    <li class="">
+      <a href="/releases/">Releases</a>
+    </li>
+    
+    <li class="">
+      <a href="/partnerships/">Partners</a>
+    </li>
+    
+    <li class="">
+      <a href="/about/">About</a>
+    </li>
+    
+    <li class="">
+      <a href="/team/">Team</a>
+    </li>
+    
+    <li class="">
+      <a href="/blog/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="/contact/">Contact</a>
+    </li>
+    
+  </ul>
+</div>
+
+    <button id="toggle-main-menu-mobile" class="hamburger hamburger--slider" type="button" aria-label="Mobile Menu">
+  <span class="hamburger-box">
+    <span class="hamburger-inner"></span>
+  </span>
+</button>
+  </div>
+</div>
+
+
+
+
+    <!-- Automatically display code inside script tags with type=math/tex using MathJax -->
+<script type="text/javascript" defer
+  src="/assets/js/mathjax-script-type.js">
+</script>
+
+<!-- Copied from https://docs.mathjax.org/en/latest/web/components/combined.html -->
+<script type="text/javascript" id="MathJax-script" defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+</script>
+
+
+
+
+    <div class="container pb-6 pt-6 pt-md-10 pb-md-10">
+    <div class="row justify-content-start">
+        <div class="col-12 col-md-8">
+            <div class="tech tech-single">
+                <h1 class="title">Quantifying variant classifications with probabilistic reasoning</h1>
+                <div class="content"><p>2025-08-01</p>
+
+<h1 id="when-no-two-patients-share-the-same-variant">When no two patients share the same variant</h1>
+
+<p>I started writing a historical review of rare-variant association methods in 2021.
+The project grew into something larger than I intended: a map connecting methods from classical multivariate statistics, kernel methods and hypothesis testing to the modern family of rare-variant association tests.
+By 2025 I had other work to finish, and completing a comprehensive review no longer seemed like the best use of the material.
+The map, however, remained useful.
+Rather than leave it buried in an unfinished review, I am sharing it here and following one path through it: why methods such as SKAT-O became necessary.</p>
+
+<p><strong>[PDF download link to insert here once the source filename is available]</strong></p>
+
+<p>The question that originally interested me was simple to state:</p>
+
+<p><strong>How do we detect a shared genetic signal when affected people do not share the same variant?</strong></p>
+
+<h2 id="the-problem-is-heterogeneity-not-only-rarity">The problem is heterogeneity, not only rarity</h2>
+
+<p>Suppose several people have essentially the same clinical phenotype, but each carries a different rare variant.
+Testing those variants one at a time is a poor statistical bargain.
+A private variant may occur once, perhaps twice, so there is almost no information from which to estimate an individual association.
+The absence of recurrence at the nucleotide level does not imply an absence of shared biology.
+Different variants may damage the same gene, or different genes may perturb the same molecular pathway. [1,2] citeturn582429search3turn246052search0</p>
+
+<p>This suggests changing the unit of analysis.
+Instead of asking whether variant \(j\) is enriched in cases, we can ask whether a <strong>set</strong> of variants, for example all qualifying variants in a gene or pathway, is associated with the phenotype.
+That move is the central idea behind rare-variant collapsing and variant-set association testing. [1,2] citeturn582429search3turn246052search0</p>
+
+<p>But aggregation solves one problem by creating another.
+Once several variants are put into the same set, they are not statistically or biologically interchangeable.
+Their allele frequencies differ.
+Their effects can differ in magnitude and direction.
+Some may be deleterious, some protective and many may be neutral.
+Predicted pathogenicity may also differ, and population structure or other covariates can generate apparent association if they are not handled in the model. [3,4] citeturn246052search1turn582429search0</p>
+
+<p>The real problem is therefore not simply how to combine rare variants.
+It is how to combine them <strong>without pretending that they are all the same</strong>.</p>
+
+<h2 id="collapsing-changes-the-statistical-question">Collapsing changes the statistical question</h2>
+
+<p>A useful starting point is the simplest possible collapse.
+For each individual, define a carrier indicator that is one if the person carries at least one qualifying variant in the set and zero otherwise.
+For a case-control study this produces a \(2\times2\) table of carriers and non-carriers.</p>
+
+<p>If there are \(N\) people, \(m\) carriers in total and \(n_1\) cases, then under the null hypothesis of no association, the number \(A\) of carriers among cases has the conditional distribution</p>
+
+\[A \mid N,m,n_1 \sim \operatorname{Hypergeometric}(N,m,n_1).\]
+
+<p>Fisher’s exact test asks whether the observed carrier count is unusually large or small under that distribution.
+For a clean enrichment problem this is an entirely sensible test.
+It answers a precise question without asymptotics.</p>
+
+<p>It also discards almost everything that happened inside the set.
+A person carrying one rare missense variant and a person carrying several damaging variants may both become simply \(1\).
+A variant observed only in cases and another seen in both cases and controls can contribute to the same carrier indicator.
+Variant frequency, dosage, annotation and effect direction disappear unless they have already been encoded in the definition of a qualifying variant.</p>
+
+<p>This was useful in our early analyses because it made the basic enrichment signal transparent.
+It was also clear why it could not be the end of the analysis.</p>
+
+<p>The early collapsing literature developed more sophisticated versions of this idea.
+Li and Leal’s Combined Multivariate and Collapsing method grouped rare variants to recover information that individual tests could not use effectively, while Madsen and Browning introduced frequency-sensitive weighting so that rarer variants could contribute differently to the group statistic. [1,2] citeturn582429search3turn246052search0</p>
+
+<p>The strength of a conventional burden test is also its assumption.
+If most variants in a set are associated with the phenotype in the same direction, combining them can concentrate weak individual signals into one strong direction.
+If that assumption is wrong, the same operation can cancel the signal or add noise. [5] citeturn582429search1</p>
+
+<h2 id="from-a-burden-direction-to-a-score-space">From a burden direction to a score space</h2>
+
+<p>The difference between burden tests and SKAT becomes particularly clear in score notation.</p>
+
+<p>Let \(y_i\) denote the phenotype of individual \(i\), let \(X_i\) contain covariates, and let \(g_{ij}\) be the genotype of individual \(i\) at variant \(j\).
+First fit the null model containing the covariates but none of the variants.
+For a binary phenotype this can be written</p>
+
+\[\operatorname{logit}\{\Pr(y_i=1)\}
+=
+\gamma_0 + X_i^{T}\gamma .\]
+
+<p>Let \(\hat{\mu}_i\) be the fitted probability under that null model and let</p>
+
+\[r_i = y_i-\hat{\mu}_i\]
+
+<p>be its residual.
+Each variant then has a score</p>
+
+\[U_j = \sum_i g_{ij}r_i .\]
+
+<p>The vector \(U=(U_1,\ldots,U_p)^T\) tells us how the variants in the set align with residual phenotype variation after adjustment for the measured covariates. [4,6] citeturn582429search0turn582429search2</p>
+
+<p>A weighted burden statistic effectively projects this vector onto one chosen direction:</p>
+
+\[Q_B =
+\left(
+\sum_{j=1}^{p} w_j U_j
+\right)^2 .\]
+
+<p>Geometrically, all of the variant evidence is compressed onto the axis defined by the weight vector \(w\).
+That is powerful when the true effects line up along that axis.
+It is less attractive when some effects point in opposite directions, or when only a minority of variants in the set are genuinely associated. [5,6] citeturn582429search1turn582429search2</p>
+
+<p>SKAT changes the geometry.
+Instead of summing the signed scores and then squaring, its linear-kernel statistic can be written as</p>
+
+\[Q_S
+=
+\sum_{j=1}^{p} w_j^2 U_j^2 .\]
+
+<p>Equivalently,</p>
+
+\[Q_S = r^T K r,
+\qquad
+K = G W^2 G^T ,\]
+
+<p>where \(G\) is the genotype matrix and \(W\) is the diagonal matrix of variant weights.
+The kernel \(K\) measures genetic similarity between individuals through the variants in the set.
+SKAT therefore tests whether phenotype residuals are unusually aligned with this weighted genetic similarity structure. [4] citeturn582429search0</p>
+
+<p>This small algebraic change has an important consequence.
+A burden statistic combines signs before squaring, so positive and negative contributions can cancel.
+SKAT squares variant scores before adding them, so opposing directions can both contribute evidence.
+It is consequently well suited to sets containing mixtures of risk, protective and null variants, although it can sacrifice power relative to a burden test when nearly all causal effects truly point in the same direction. [3,5] citeturn246052search1turn582429search1</p>
+
+<p>There is also an important distinction hidden inside the weights.
+The standard SKAT formulation commonly gives greater weight to rarer variants using a function of minor-allele frequency, such as a beta-density weight.
+That is a statement about <strong>frequency</strong>.
+A functional score such as CADD, SIFT or PolyPhen encodes a different proposition, namely prior information about likely biological consequence.
+Functional information can be used in variant selection or incorporated into alternative weights, but rarity and pathogenicity should not be treated as synonyms. [4,6] citeturn582429search0turn582429search2</p>
+
+<h2 id="why-skat-o-exists">Why SKAT-O exists</h2>
+
+<p>The burden and SKAT statistics solve different versions of the same problem.
+The difficulty is that, before analysing a gene, we generally do not know which version describes its genetic architecture.</p>
+
+<p>Lee, Wu and Lin formalised this by constructing a family of statistics connecting the two: [5]</p>
+
+\[Q_{\rho}
+=
+(1-\rho)Q_S + \rho Q_B,
+\qquad
+0\leq\rho\leq1 .\]
+
+<p>At \(\rho=0\) the statistic is SKAT.
+At \(\rho=1\) it is the burden statistic.
+Intermediate values represent different degrees of coherence among variant effects.
+An equivalent kernel formulation uses</p>
+
+\[R_{\rho}=(1-\rho)I+\rho\mathbf{1}\mathbf{1}^{T},\]
+
+<p>so that changing \(\rho\) changes the assumed correlation structure among variant effects. [5,6] citeturn582429search1turn582429search2</p>
+
+<p>This is the idea behind SKAT-O.
+It does not declare in advance that the set should behave like a pure burden signal or like a maximally heterogeneous SKAT signal.
+Instead it evaluates a grid of \(\rho\) values and finds the member of this family giving the strongest evidence. [5,6] citeturn582429search1turn582429search2</p>
+
+<p>There is a statistical subtlety here that is easy to lose in simplified descriptions.
+SKAT-O cannot simply report the smallest ordinary \(p\)-value among those tests.
+Searching across \(\rho\) is itself an optimisation, so the minimum is no longer uniformly distributed under the null.
+The method therefore derives the joint null behaviour of the correlated \(Q_\rho\) statistics and calibrates the adaptive minimum.
+In the original unified formulation this is done analytically, using the joint distribution of the test statistics and numerical integration rather than treating the winning \(p\)-value as if it had been selected in advance. [6] citeturn582429search2</p>
+
+<p>The calibration of SKAT itself is also more interesting than saying that its statistic is simply chi-squared.
+Under the null, a quadratic score statistic such as \(Q_S\) has a <strong>mixture of chi-squared distributions</strong>, with mixing coefficients determined by eigenvalues of the covariance-adjusted kernel.
+That is why methods based on characteristic-function inversion or moment matching appear in the SKAT lineage. [4,6] citeturn582429search0turn582429search2</p>
+
+<p>For small case-control studies, even this asymptotic machinery can become unreliable when the total minor-allele count is very low.
+Lee and colleagues subsequently developed small-sample and resampling procedures specifically because sparse binary data can produce conservative or anti-conservative asymptotic \(p\)-values.
+This is a calibration problem, distinct from the choice between burden, SKAT and SKAT-O. [6,7] citeturn582429search2turn246052search2</p>
+
+<p>This distinction matters in rare disease.
+Choosing a statistic that represents the genetic architecture well does not rescue a poorly calibrated null distribution.</p>
+
+<h2 id="what-we-were-actually-testing">What we were actually testing</h2>
+
+<p>The project that led me into this literature began with severe viral respiratory infection genetics.
+In one exploratory dataset we had roughly one hundred severe cases and one hundred healthy controls, with exome data filtered towards rare, plausibly functional variants.
+The biological intuition was straightforward: children with very similar severe phenotypes might carry different molecular defects, so recurrence could become visible only after variants were grouped at gene or pathway level.</p>
+
+<p>Over roughly a year we compared several candidate approaches under deliberately different variant distributions.
+We considered variants shared by several cases, variants effectively private to individuals, variants overlapping between cases and controls, non-overlapping variants, and situations in which several variants occurred in the same individuals.
+We also varied the number of variants entering a set.
+The purpose was not to benchmark every method represented on the historical map.
+It was to see which assumptions failed under the kinds of sparse and heterogeneous configurations we actually expected to encounter.</p>
+
+<p>Simple carrier-count tests were useful because their behaviour was easy to inspect.
+CMC-style collapsing clarified what was gained by moving from individual variants to sets.
+SKAT clarified why a set can contain signal even when its constituent effects do not point in one common direction.
+SKAT-O was particularly useful because our uncertainty was itself part of the problem: we did not know beforehand whether a given set would resemble a coherent burden, a sparse heterogeneous mixture, or something between those extremes.</p>
+
+<p>That conclusion should be stated narrowly.
+SKAT-O is not universally the most powerful rare-variant test.
+When the burden assumptions are close to true, a burden test can outperform it.
+When effects are highly heterogeneous, SKAT may be preferable.
+The attraction of SKAT-O is robustness to uncertainty over that architecture, which is exactly what the original simulations and theory were designed to address. [5,6] citeturn582429search1turn582429search2</p>
+
+<p>Nor does a significant set test establish that a gene or pathway is causal.
+It establishes evidence that aggregate genetic variation in the defined set is associated with the phenotype under the specified model.
+Variant selection, population structure, technical artefacts, relatedness, annotation choices and the construction of the gene or pathway set all remain part of the inferential problem.</p>
+
+<p>This becomes even more important when moving from genes to pathways.
+The attraction is obvious: pathway aggregation can detect physiological convergence despite substantial genetic heterogeneity.
+Work in human infectious disease has demonstrated precisely this broader idea, including network-based approaches designed to recover biological homogeneity from patients carrying different candidate variants. [8] citeturn246052search3
+But larger sets also admit more neutral variation, so biological aggregation and statistical aggregation cannot be separated casually.</p>
+
+<h2 id="the-map-is-really-a-map-of-assumptions">The map is really a map of assumptions</h2>
+
+<p>What I found most interesting while building the historical map was that SKAT-O does not appear suddenly in 2012.
+Its components trace much further back.</p>
+
+<p>The lineage contains collapsing and multivariate tests, weighted sums, variance-component ideas, kernel-machine regression, score tests, methods for distributions of quadratic forms, and methods for combining evidence.
+Modern rare-variant association testing is assembled from statistical ideas that were often developed for quite different problems.</p>
+
+<p>That history changed the way I thought about method selection.
+A statistical test is not primarily a named function in an R package.
+It is a set of assumptions about where signal should live.</p>
+
+<p>A carrier-count Fisher test asks whether signal is visible in the proportion of people carrying any qualifying variant.
+A burden test asks whether the score vector has a strong component along a common weighted direction.
+SKAT asks whether there is excess weighted score energy across several directions.
+SKAT-O asks which point between those models is most compatible with the data, while calibrating the fact that it searched.</p>
+
+<p>For rare human disease, that progression is useful because the biology gives us no reason to expect every patient to arrive at the same phenotype through the same nucleotide.
+The shared object may be a gene, a protein complex, a pathway or a physiological process.</p>
+
+<p>Aggregation allows us to test that shared object.
+The price of aggregation is heterogeneity.
+The history of rare-variant association methods is, to a large extent, the history of learning how to pay that price without throwing away the signal.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>
+    <p>Li B, Leal SM. <em>Methods for detecting associations with rare variants for common diseases: application to analysis of sequence data.</em> American Journal of Human Genetics. 2008;83(3):311–321. <a href="https://doi.org/10.1016/j.ajhg.2008.06.024">doi:10.1016/j.ajhg.2008.06.024</a>. citeturn582429search3</p>
+  </li>
+  <li>
+    <p>Madsen BE, Browning SR. <em>A groupwise association test for rare mutations using a weighted sum statistic.</em> PLoS Genetics. 2009;5(2):e1000384. <a href="https://doi.org/10.1371/journal.pgen.1000384">doi:10.1371/journal.pgen.1000384</a>. citeturn246052search0</p>
+  </li>
+  <li>
+    <p>Neale BM, Rivas MA, Voight BF, et al. <em>Testing for an unusual distribution of rare variants.</em> PLoS Genetics. 2011;7(3):e1001322. <a href="https://doi.org/10.1371/journal.pgen.1001322">doi:10.1371/journal.pgen.1001322</a>. citeturn246052search1</p>
+  </li>
+  <li>
+    <p>Wu MC, Lee S, Cai T, Li Y, Boehnke M, Lin X. <em>Rare-variant association testing for sequencing data with the sequence kernel association test.</em> American Journal of Human Genetics. 2011;89(1):82–93. <a href="https://doi.org/10.1016/j.ajhg.2011.05.029">doi:10.1016/j.ajhg.2011.05.029</a>. citeturn582429search0</p>
+  </li>
+  <li>
+    <p>Lee S, Wu MC, Lin X. <em>Optimal tests for rare variant effects in sequencing association studies.</em> Biostatistics. 2012;13(4):762–775. <a href="https://doi.org/10.1093/biostatistics/kxs014">doi:10.1093/biostatistics/kxs014</a>. citeturn582429search1</p>
+  </li>
+  <li>
+    <p>Lee S, Emond MJ, Bamshad MJ, et al. <em>Optimal unified approach for rare-variant association testing with application to small-sample case-control whole-exome sequencing studies.</em> American Journal of Human Genetics. 2012;91(2):224–237. <a href="https://doi.org/10.1016/j.ajhg.2012.06.007">doi:10.1016/j.ajhg.2012.06.007</a>. citeturn582429search2</p>
+  </li>
+  <li>
+    <p>Lee S, Fuchsberger C, Kim S, Scott LJ. <em>An efficient resampling method for calibrating single and gene-based rare variant association analysis in case-control studies.</em> Biostatistics. 2016;17(1):1–15. <a href="https://doi.org/10.1093/biostatistics/kxv033">doi:10.1093/biostatistics/kxv033</a>. citeturn246052search2</p>
+  </li>
+  <li>
+    <p>Zhang P, Cobat A, Lee YS, et al. <em>A computational approach for detecting physiological homogeneity in the midst of genetic heterogeneity.</em> American Journal of Human Genetics. 2021;108(6):1012–1025. <a href="https://doi.org/10.1016/j.ajhg.2021.04.023">doi:10.1016/j.ajhg.2021.04.023</a>. citeturn246052search3</p>
+  </li>
+</ol>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+  <div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-inner">
+          <p class="footer-title">Technically sound. Incredibly simple.</p>
+          <ul>
+            
+            
+            <li class="">
+              <a href="/">Home</a>
+            </li>
+            
+            <li class="">
+              <a href="/contact/">Contact</a>
+            </li>
+            
+            <li class="">
+              <a href="/legal/">Legal</a>
+            </li>
+            
+            <li class="">
+              <a href="/terms/">Terms</a>
+            </li>
+            
+            <li class="">
+              <a href="https://docs.switzerlandomics.ch">Docs</a>
+            </li>
+            
+            <li class="">
+              <a href="/learn/">Learn</a>
+            </li>
+            
+          </ul>
+
+
+        </div>
+             <p class="footer-legal">Switzerland Omics&reg; is a registered Swiss trademark.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="sub-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="sub-footer-inner">
+          
+            <div class="social">
+  
+    <a href="mailto:admin@switzerlandomics.ch" target="blank"><img src="/images/social/email.svg" title="Email" alt="Email" /></a>
+  
+    <a href="https://www.linkedin.com/company/switzerland-omics/" target="blank"><img src="/images/social/linkedin.svg" title="LinkedIn" alt="LinkedIn" /></a>
+  
+    <a href="https://www.youtube.com/@SwitzerlandOmics" target="blank"><img src="/images/social/youtube.svg" title="YouTube" alt="YouTube" /></a>
+  
+    <a href="https://www.swissgenomicsassociation.ch" target="blank"><img src="/images/social/swissgenomicsassociation.svg" title="Swiss Genomics Association" alt="Swiss Genomics Association" /></a>
+  
+</div>
+
+          
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script type="text/javascript" src="/assets/js/scripts.js"></script>
+  
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const iframe = document.getElementById('responsive-iframe');
+
+    function resizeIframe() {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const rawHeight = doc.documentElement.scrollHeight;
+        const paddedHeight = Math.ceil(rawHeight * 1.1);  // add 10%
+        <!-- const paddedHeight = Math.max(Math.ceil(rawHeight * 1.08)); // max height safeguard -->
+
+        iframe.style.height = paddedHeight + 'px';
+      } catch (e) {
+        console.warn('Could not auto-resize iframe:', e);
+      }
+    }
+
+    iframe.addEventListener('load', function () {
+      resizeIframe();
+      setTimeout(resizeIframe, 150);  // in case datatable renders late
+    });
+  });
+</script>
+</body>
+
+</html>
